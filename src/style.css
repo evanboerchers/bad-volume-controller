@@ -1,0 +1,108 @@
+:root {
+  --bg: #0f1020;
+  --fg: #f4f4ff;
+  --accent: #5ad1ff;
+  --danger: #ff4d5e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 20%, #1b1d3a, var(--bg));
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: background 0.2s;
+}
+
+h1 { margin: 0; font-size: 2rem; }
+.hint { margin: 0; opacity: 0.7; }
+kbd {
+  background: #2a2c50;
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-family: inherit;
+}
+
+.balloon-area {
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#balloon {
+  font-size: 120px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transform-origin: center bottom;
+  transition: transform 0.08s ease-out, filter 0.2s;
+}
+
+/* Danger zone: balloon strains and the stage flashes red. */
+#stage.danger { background: radial-gradient(circle at 50% 20%, #3a1b22, var(--bg)); }
+#stage.danger #balloon {
+  filter: hue-rotate(-40deg) saturate(1.6) drop-shadow(0 0 18px var(--danger));
+  animation: wobble 0.18s infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { rotate: -3deg; }
+  50% { rotate: 3deg; }
+}
+
+/* Burst: balloon vanishes with a flash. */
+#stage.burst #balloon { animation: burst 0.3s forwards; }
+@keyframes burst {
+  0% { transform: scale(1.6); filter: brightness(2); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Locked: balloon dims and gets a selected glow. */
+#stage.locked #balloon {
+  filter: drop-shadow(0 0 24px var(--accent));
+  cursor: default;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(320px, 80vw);
+}
+.volume-bar {
+  flex: 1;
+  height: 12px;
+  background: #2a2c50;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#volume-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--danger));
+  transition: width 0.08s linear;
+}
+#volume-readout { font-variant-numeric: tabular-nums; min-width: 3ch; }
+
+#reset-btn {
+  background: var(--accent);
+  color: #05202c;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}

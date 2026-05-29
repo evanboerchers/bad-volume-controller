@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bad Volume Controller</title>
+  </head>
+  <body>
+    <main id="stage">
+      <h1>Pump it up</h1>
+      <p class="hint">
+        Hold <kbd>Space</kbd> to pump &middot; click the balloon to lock the volume
+      </p>
+
+      <div class="balloon-area">
+        <div id="balloon" role="button" tabindex="0" aria-label="Balloon — click to lock volume">
+          🎈
+        </div>
+      </div>
+
+      <div class="volume">
+        <div class="volume-bar"><div id="volume-bar-fill"></div></div>
+        <span id="volume-readout">0%</span>
+      </div>
+
+      <button id="reset-btn" hidden aria-label="Reset">↻ Reset</button>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
