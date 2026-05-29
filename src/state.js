@@ -8,8 +8,8 @@ export const CONFIG = {
   MAX_VOLUME_FILL: 100, // fill that equals 100% volume
   BURST_FILL: 120,      // fill at/above which the balloon bursts
   DANGER_FILL: 90,      // fill above which danger styling applies
-  PUMP_INCREMENT: 7,    // fill added per pump
-  DEFLATE_RATE: 12,     // fill lost per second when idle
+  PUMP_INCREMENT: 14,   // fill added per completed pump stroke
+  DEFLATE_RATE: 8,      // fill lost per second when idle
 };
 
 export function createState() {
