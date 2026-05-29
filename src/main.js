@@ -5,10 +5,12 @@ import {
 import { setVolume, playPop } from './audio.js';
 import { createRenderer } from './render.js';
 import { bindInput } from './input.js';
+import { createStroke } from './pump-stroke.js';
 
 const BURST_FLOURISH_MS = 700;
 
 const state = createState();
+const stroke = createStroke();
 const render = createRenderer();
 
 function view() {
@@ -17,10 +19,11 @@ function view() {
     volume: volume(state),
     state: state.state,
     danger: isDanger(state),
+    pistonY: stroke.y,
   };
 }
 
-bindInput(state, () => render(view()));
+bindInput(state, stroke, () => render(view()));
 
 let burstAt = null;
 let last = performance.now();

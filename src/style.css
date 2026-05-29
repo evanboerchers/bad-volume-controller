@@ -34,44 +34,51 @@ kbd {
   font-family: inherit;
 }
 
-.balloon-area {
-  height: 320px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+#scene {
+  width: min(440px, 88vw);
+  height: auto;
+  user-select: none;
+  touch-action: none; /* let pointer drag work on touch without scrolling */
 }
 
+/* The balloon group scales via a transform attribute; smooth it out. */
 #balloon {
-  font-size: 120px;
-  line-height: 1;
+  transition: transform 0.08s ease-out;
   cursor: pointer;
-  user-select: none;
-  transform-origin: center bottom;
-  transition: transform 0.08s ease-out, filter 0.2s;
 }
+
+/* The handle is the draggable part. */
+#handle { cursor: grab; }
+#handle:active { cursor: grabbing; }
 
 /* Danger zone: balloon strains and the stage flashes red. */
 #stage.danger { background: radial-gradient(circle at 50% 20%, #3a1b22, var(--bg)); }
 #stage.danger #balloon {
-  filter: hue-rotate(-40deg) saturate(1.6) drop-shadow(0 0 18px var(--danger));
-  animation: wobble 0.18s infinite;
+  filter: saturate(1.5) drop-shadow(0 0 16px var(--danger));
+  animation: wobble 0.16s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 @keyframes wobble {
-  0%, 100% { rotate: -3deg; }
-  50% { rotate: 3deg; }
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
 }
 
-/* Burst: balloon vanishes with a flash. */
-#stage.burst #balloon { animation: burst 0.3s forwards; }
+/* Burst: balloon flashes and vanishes. */
+#stage.burst #balloon {
+  animation: burst 0.3s forwards;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
 @keyframes burst {
-  0% { transform: scale(1.6); filter: brightness(2); }
-  100% { transform: scale(0); opacity: 0; }
+  0% { filter: brightness(2.2); opacity: 1; }
+  100% { opacity: 0; scale: 0; }
 }
 
-/* Locked: balloon dims and gets a selected glow. */
+/* Locked: balloon gets a selected glow and stops inviting clicks. */
 #stage.locked #balloon {
-  filter: drop-shadow(0 0 24px var(--accent));
+  filter: drop-shadow(0 0 22px var(--accent));
   cursor: default;
 }
 

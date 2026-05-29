@@ -9,14 +9,65 @@
     <main id="stage">
       <h1>Pump it up</h1>
       <p class="hint">
-        Hold <kbd>Space</kbd> to pump &middot; click the balloon to lock the volume
+        Drag the pump handle up &amp; down &middot; click the balloon to lock the volume
       </p>
 
-      <div class="balloon-area">
-        <div id="balloon" role="button" tabindex="0" aria-label="Balloon — click to lock volume">
-          🎈
-        </div>
-      </div>
+      <svg
+        id="scene"
+        viewBox="0 0 380 360"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Balloon connected by a hose to a bike pump"
+      >
+        <defs>
+          <radialGradient id="balloonFill" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#ff8a93" />
+            <stop offset="55%" stop-color="#ef3b4c" />
+            <stop offset="100%" stop-color="#b21f2d" />
+          </radialGradient>
+          <linearGradient id="cylinderFill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#9aa3b2" />
+            <stop offset="50%" stop-color="#e7ecf5" />
+            <stop offset="100%" stop-color="#8b94a4" />
+          </linearGradient>
+          <linearGradient id="handleFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3f55" />
+            <stop offset="100%" stop-color="#23273a" />
+          </linearGradient>
+        </defs>
+
+        <!-- Hose: pump nozzle -> balloon knot -->
+        <path
+          id="hose"
+          d="M130 215 C 180 180, 205 255, 255 232"
+          fill="none"
+          stroke="#2c2f48"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <!-- Bike pump -->
+        <g id="pump-body">
+          <!-- base -->
+          <rect x="40" y="300" width="100" height="20" rx="6" fill="#23273a" />
+          <!-- cylinder -->
+          <rect x="72" y="200" width="36" height="105" rx="10" fill="url(#cylinderFill)" stroke="#6b7280" stroke-width="2" />
+          <!-- nozzle -->
+          <rect x="106" y="209" width="28" height="12" rx="4" fill="#3a3f55" />
+        </g>
+
+        <!-- Piston (draggable). Rendered transform translates this group down. -->
+        <g id="piston">
+          <rect x="84" y="150" width="12" height="120" rx="4" fill="#5b6178" />
+          <rect id="handle" x="64" y="132" width="52" height="22" rx="11" fill="url(#handleFill)" />
+        </g>
+
+        <!-- Balloon. Rendered transform = translate(knot) scale(fill); knot at origin. -->
+        <g id="balloon" transform="translate(255 232) scale(0.35)">
+          <ellipse cx="0" cy="-72" rx="52" ry="68" fill="url(#balloonFill)" />
+          <ellipse cx="-18" cy="-96" rx="11" ry="17" fill="#ffd0d4" opacity="0.7" />
+          <path d="M-9 -6 L9 -6 L0 10 Z" fill="#b21f2d" />
+        </g>
+      </svg>
 
       <div class="volume">
         <div class="volume-bar"><div id="volume-bar-fill"></div></div>
